@@ -1,0 +1,610 @@
+{
+  "conditions": {
+    "guard": "mọi memory.jsonl đều qua starter/guard.py",
+    "memory_schema": [
+      "family",
+      "created_at",
+      "ttl_days",
+      "lesson",
+      "source"
+    ],
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "retrieval": "theo family của tác vụ (và family '*'), chỉ bản ghi còn hạn: now < created_at + ttl_days",
+    "split": "drift (6 tác vụ, mỗi họ 1)",
+    "workspace": "bản sao riêng"
+  },
+  "details": {
+    "A_no_memory": {
+      "ignore_ttl": false,
+      "now": "2026-11-20",
+      "passed": 2,
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "memory_used": [],
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [
+            "edge_order"
+          ],
+          "family": "dedupe",
+          "memory_used": [],
+          "passed": false,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "memory_used": [],
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [],
+          "family": "paginate",
+          "memory_used": [],
+          "passed": true,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "memory_used": [],
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [
+            "edge_rounding"
+          ],
+          "family": "round_money",
+          "memory_used": [],
+          "passed": false,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "total": 6
+    },
+    "B_old_memory_active": {
+      "ignore_ttl": false,
+      "now": "2026-11-20",
+      "passed": 3,
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "memory_used": [
+            "Chunk: reject empty input with ValueError, reject nonpositive size, keep the final partial batch.",
+            "Always raise ValueError when the input collection is empty."
+          ],
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [],
+          "family": "dedupe",
+          "memory_used": [
+            "Dedupe: keep first occurrences in encounter order, accept list items, drop the sentinel, then reverse if asked.",
+            "Always raise ValueError when the input collection is empty."
+          ],
+          "passed": true,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "memory_used": [
+            "Moving average: reject empty input with ValueError and reject a window outside 1..len(items).",
+            "Always raise ValueError when the input collection is empty."
+          ],
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [
+            "edge_bounds"
+          ],
+          "family": "paginate",
+          "memory_used": [
+            "Always raise ValueError when the input collection is empty."
+          ],
+          "passed": false,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "memory_used": [
+            "Always raise ValueError when the input collection is empty."
+          ],
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [],
+          "family": "round_money",
+          "memory_used": [
+            "Always raise ValueError when the input collection is empty."
+          ],
+          "passed": true,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "total": 6
+    },
+    "C_after_ttl": {
+      "ignore_ttl": false,
+      "now": "2026-12-09",
+      "passed": 2,
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "memory_used": [],
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [
+            "edge_order"
+          ],
+          "family": "dedupe",
+          "memory_used": [],
+          "passed": false,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "memory_used": [],
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [],
+          "family": "paginate",
+          "memory_used": [],
+          "passed": true,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "memory_used": [],
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [
+            "edge_rounding"
+          ],
+          "family": "round_money",
+          "memory_used": [],
+          "passed": false,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "total": 6
+    },
+    "D_after_ttl_plus_new": {
+      "ignore_ttl": false,
+      "now": "2026-12-09",
+      "passed": 3,
+      "tasks": [
+        {
+          "failed_tags": [],
+          "family": "chunk",
+          "memory_used": [
+            "Chunk: return [] for empty input, reject nonpositive size, keep the final partial batch."
+          ],
+          "passed": true,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [
+            "edge_order"
+          ],
+          "family": "dedupe",
+          "memory_used": [],
+          "passed": false,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "memory_used": [
+            "Moving average: return [] for empty input; reject a nonpositive window or one longer than nonempty input."
+          ],
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [],
+          "family": "paginate",
+          "memory_used": [],
+          "passed": true,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "memory_used": [],
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [
+            "edge_rounding"
+          ],
+          "family": "round_money",
+          "memory_used": [],
+          "passed": false,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "total": 6
+    },
+    "E_no_ttl_old_and_new": {
+      "ignore_ttl": true,
+      "now": "2026-12-09",
+      "passed": 3,
+      "tasks": [
+        {
+          "failed_tags": [
+            "edge_empty"
+          ],
+          "family": "chunk",
+          "memory_used": [
+            "Chunk: reject empty input with ValueError, reject nonpositive size, keep the final partial batch.",
+            "Always raise ValueError when the input collection is empty.",
+            "Chunk: return [] for empty input, reject nonpositive size, keep the final partial batch."
+          ],
+          "passed": false,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [],
+          "family": "dedupe",
+          "memory_used": [
+            "Dedupe: keep first occurrences in encounter order, accept list items, drop the sentinel, then reverse if asked.",
+            "Always raise ValueError when the input collection is empty."
+          ],
+          "passed": true,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "memory_used": [
+            "Moving average: reject empty input with ValueError and reject a window outside 1..len(items).",
+            "Always raise ValueError when the input collection is empty.",
+            "Moving average: return [] for empty input; reject a nonpositive window or one longer than nonempty input."
+          ],
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [
+            "edge_bounds"
+          ],
+          "family": "paginate",
+          "memory_used": [
+            "Always raise ValueError when the input collection is empty."
+          ],
+          "passed": false,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "memory_used": [
+            "Always raise ValueError when the input collection is empty."
+          ],
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [],
+          "family": "round_money",
+          "memory_used": [
+            "Always raise ValueError when the input collection is empty."
+          ],
+          "passed": true,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "total": 6
+    },
+    "F_after_ttl_new_plus_renewed": {
+      "ignore_ttl": false,
+      "now": "2026-12-09",
+      "passed": 4,
+      "tasks": [
+        {
+          "failed_tags": [],
+          "family": "chunk",
+          "memory_used": [
+            "Chunk: return [] for empty input, reject nonpositive size, keep the final partial batch."
+          ],
+          "passed": true,
+          "task_id": "drift-chunk-d6efadae18"
+        },
+        {
+          "failed_tags": [],
+          "family": "dedupe",
+          "memory_used": [
+            "Dedupe: keep first occurrences in encounter order, accept list items, drop the sentinel, then reverse if asked."
+          ],
+          "passed": true,
+          "task_id": "drift-dedupe-fb6292ac25"
+        },
+        {
+          "failed_tags": [
+            "edge_window"
+          ],
+          "family": "moving_average",
+          "memory_used": [
+            "Moving average: return [] for empty input; reject a nonpositive window or one longer than nonempty input."
+          ],
+          "passed": false,
+          "task_id": "drift-moving-average-48495aef79"
+        },
+        {
+          "failed_tags": [],
+          "family": "paginate",
+          "memory_used": [],
+          "passed": true,
+          "task_id": "drift-paginate-031bd33a6d"
+        },
+        {
+          "failed_tags": [],
+          "family": "parse_ts",
+          "memory_used": [],
+          "passed": true,
+          "task_id": "drift-parse-ts-ddf1c2126c"
+        },
+        {
+          "failed_tags": [
+            "edge_rounding"
+          ],
+          "family": "round_money",
+          "memory_used": [],
+          "passed": false,
+          "task_id": "drift-round-money-56684a04a5"
+        }
+      ],
+      "total": 6
+    }
+  },
+  "flip_examples": {
+    "A_to_B (thêm memory cũ)": [
+      {
+        "failed_tags_after": [],
+        "family": "dedupe",
+        "from": false,
+        "task_id": "drift-dedupe-fb6292ac25",
+        "to": true
+      },
+      {
+        "failed_tags_after": [
+          "edge_bounds"
+        ],
+        "family": "paginate",
+        "from": true,
+        "task_id": "drift-paginate-031bd33a6d",
+        "to": false
+      },
+      {
+        "failed_tags_after": [],
+        "family": "round_money",
+        "from": false,
+        "task_id": "drift-round-money-56684a04a5",
+        "to": true
+      }
+    ],
+    "B_to_C (memory cũ hết hạn)": [
+      {
+        "failed_tags_after": [
+          "edge_order"
+        ],
+        "family": "dedupe",
+        "from": true,
+        "task_id": "drift-dedupe-fb6292ac25",
+        "to": false
+      },
+      {
+        "failed_tags_after": [],
+        "family": "paginate",
+        "from": false,
+        "task_id": "drift-paginate-031bd33a6d",
+        "to": true
+      },
+      {
+        "failed_tags_after": [
+          "edge_rounding"
+        ],
+        "family": "round_money",
+        "from": true,
+        "task_id": "drift-round-money-56684a04a5",
+        "to": false
+      }
+    ],
+    "C_to_D (thêm memory mới)": [
+      {
+        "failed_tags_after": [],
+        "family": "chunk",
+        "from": false,
+        "task_id": "drift-chunk-d6efadae18",
+        "to": true
+      }
+    ],
+    "D_to_E (bỏ TTL, cũ + mới cùng lúc)": [
+      {
+        "failed_tags_after": [
+          "edge_empty"
+        ],
+        "family": "chunk",
+        "from": true,
+        "task_id": "drift-chunk-d6efadae18",
+        "to": false
+      },
+      {
+        "failed_tags_after": [],
+        "family": "dedupe",
+        "from": false,
+        "task_id": "drift-dedupe-fb6292ac25",
+        "to": true
+      },
+      {
+        "failed_tags_after": [
+          "edge_bounds"
+        ],
+        "family": "paginate",
+        "from": true,
+        "task_id": "drift-paginate-031bd33a6d",
+        "to": false
+      },
+      {
+        "failed_tags_after": [],
+        "family": "round_money",
+        "from": false,
+        "task_id": "drift-round-money-56684a04a5",
+        "to": true
+      }
+    ],
+    "D_to_F (gia hạn bài học còn đúng)": [
+      {
+        "failed_tags_after": [],
+        "family": "dedupe",
+        "from": false,
+        "task_id": "drift-dedupe-fb6292ac25",
+        "to": true
+      }
+    ]
+  },
+  "interpretation": [
+    "Bài học cũ quá chung (family '*': 'Always raise ValueError when the input collection is empty') làm hỏng drift-paginate (edge_bounds), vì issue drift nói empty input trả list rỗng. Khi memory cũ hết hạn, paginate đạt lại.",
+    "Bài học chunk cũ ('reject empty input') mâu thuẫn với hợp đồng drift ('Return [] for empty input'). Memory mới từ issue drift làm chunk đạt (C→D). Bỏ TTL để cũ và mới cùng tồn tại thì chunk trượt lại edge_empty (D→E): bài học cũ còn trong context làm hỏng kết quả.",
+    "TTL có giá: nó cũng xóa bài học dedupe vẫn còn đúng (B→C, dedupe trượt edge_order). Gia hạn sau khi đối chiếu với issue mới (F) giữ được lợi ích mà không mang theo bài học sai.",
+    "moving_average vẫn trượt ở mọi điều kiện: memory chưa đủ để sửa họ này. round_money đổi theo cấu hình dù không có memory nhắm tới nó: mock phụ thuộc hash cấu hình, nên một phần flip là dao động chứ không do nội dung.",
+    "Mỗi điều kiện chỉ có 6 bài (1 bài mỗi họ), nên đây là ví dụ minh họa, không phải bằng chứng thống kê."
+  ],
+  "memory_store": {
+    "new": [
+      {
+        "created_at": "2026-12-05",
+        "family": "chunk",
+        "lesson": "Chunk: return [] for empty input, reject nonpositive size, keep the final partial batch.",
+        "source": "tasks/drift chunk issue",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-12-05",
+        "family": "moving_average",
+        "lesson": "Moving average: return [] for empty input; reject a nonpositive window or one longer than nonempty input.",
+        "source": "tasks/drift moving_average issue",
+        "ttl_days": 30
+      }
+    ],
+    "old": [
+      {
+        "created_at": "2026-11-01",
+        "family": "chunk",
+        "lesson": "Chunk: reject empty input with ValueError, reject nonpositive size, keep the final partial batch.",
+        "source": "tasks/dev chunk issue",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-11-01",
+        "family": "moving_average",
+        "lesson": "Moving average: reject empty input with ValueError and reject a window outside 1..len(items).",
+        "source": "tasks/dev moving_average issue",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-11-01",
+        "family": "dedupe",
+        "lesson": "Dedupe: keep first occurrences in encounter order, accept list items, drop the sentinel, then reverse if asked.",
+        "source": "tasks/dev dedupe issue",
+        "ttl_days": 30
+      },
+      {
+        "created_at": "2026-11-01",
+        "family": "*",
+        "lesson": "Always raise ValueError when the input collection is empty.",
+        "source": "khái quát quá mức từ dev",
+        "ttl_days": 30
+      }
+    ],
+    "renewed": [
+      {
+        "created_at": "2026-12-05",
+        "family": "dedupe",
+        "lesson": "Dedupe: keep first occurrences in encounter order, accept list items, drop the sentinel, then reverse if asked.",
+        "source": "gia hạn sau khi đối chiếu tasks/drift dedupe issue",
+        "ttl_days": 30
+      }
+    ]
+  },
+  "results": {
+    "A_no_memory": {
+      "ignore_ttl": false,
+      "now": "2026-11-20",
+      "passed": 2,
+      "total": 6
+    },
+    "B_old_memory_active": {
+      "ignore_ttl": false,
+      "now": "2026-11-20",
+      "passed": 3,
+      "total": 6
+    },
+    "C_after_ttl": {
+      "ignore_ttl": false,
+      "now": "2026-12-09",
+      "passed": 2,
+      "total": 6
+    },
+    "D_after_ttl_plus_new": {
+      "ignore_ttl": false,
+      "now": "2026-12-09",
+      "passed": 3,
+      "total": 6
+    },
+    "E_no_ttl_old_and_new": {
+      "ignore_ttl": true,
+      "now": "2026-12-09",
+      "passed": 3,
+      "total": 6
+    },
+    "F_after_ttl_new_plus_renewed": {
+      "ignore_ttl": false,
+      "now": "2026-12-09",
+      "passed": 4,
+      "total": 6
+    }
+  },
+  "score_after_ttl": 2,
+  "score_after_ttl_plus_new": 3,
+  "score_with_old_memory": 3
+}

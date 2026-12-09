@@ -1,0 +1,129 @@
+{
+  "conditions": {
+    "rounds": [
+      {
+        "cache_cleared": true,
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "round": 1,
+        "seed": 2311,
+        "started_at": "2026-12-09T04:56:21+00:00",
+        "temperature": 0,
+        "v0": {
+          "passed": 20,
+          "rate": 0.5,
+          "tokens_per_task": 466.55,
+          "total": 40
+        },
+        "v1": {
+          "passed": 29,
+          "rate": 0.725,
+          "tokens_per_task": 535.85,
+          "total": 40
+        }
+      },
+      {
+        "cache_cleared": true,
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "round": 2,
+        "seed": 2311,
+        "started_at": "2026-12-09T04:56:31+00:00",
+        "temperature": 0,
+        "v0": {
+          "passed": 20,
+          "rate": 0.5,
+          "tokens_per_task": 466.55,
+          "total": 40
+        },
+        "v1": {
+          "passed": 29,
+          "rate": 0.725,
+          "tokens_per_task": 535.85,
+          "total": 40
+        }
+      },
+      {
+        "cache_cleared": true,
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "round": 3,
+        "seed": 2311,
+        "started_at": "2026-12-09T04:56:41+00:00",
+        "temperature": 0,
+        "v0": {
+          "passed": 20,
+          "rate": 0.5,
+          "tokens_per_task": 466.55,
+          "total": 40
+        },
+        "v1": {
+          "passed": 29,
+          "rate": 0.725,
+          "tokens_per_task": 535.85,
+          "total": 40
+        }
+      }
+    ],
+    "split": "val (40)",
+    "workspace": "bản sao riêng, xóa .cache/llm trước mỗi lượt"
+  },
+  "drift_alerts": {
+    "alert_weeks": [
+      3,
+      4
+    ],
+    "series": [
+      {
+        "alert": false,
+        "rate": 0.94,
+        "week": 1
+      },
+      {
+        "alert": false,
+        "rate": 0.91,
+        "week": 2
+      },
+      {
+        "alert": true,
+        "rate": 0.84,
+        "week": 3
+      },
+      {
+        "alert": true,
+        "rate": 0.79,
+        "week": 4
+      }
+    ],
+    "threshold": 0.85
+  },
+  "interpretation": [
+    "Ở mock, model tất định (temperature 0, seed cố định, phản hồi theo hash cấu hình), nên ba lượt cho cùng đạt/trượt: pass@3 = pass^3 và không có tác vụ dao động. Điều này đúng như STRETCH dự báo.",
+    "Ở live, pass@3 > pass^3 là dấu hiệu dao động (BENCHMARK live: 67,5 % so với 65 %). Release nên dựa vào pass^k (đạt ổn định), không dựa vào pass@k (đạt may mắn).",
+    "Chuỗi tuần 94 → 91 → 84 → 79 % cảnh báo ở tuần 3 và 4 vì dưới ngưỡng 85 %. Khi có cảnh báo, chạy lại smoke/val trên bản ACTIVE và xem xét rollback về snapshot đã kiểm."
+  ],
+  "reliability": {
+    "v0": {
+      "n_tasks": 40,
+      "pass_all_k": 0.5,
+      "pass_at_k": 0.5,
+      "per_round_passed": [
+        20,
+        20,
+        20
+      ],
+      "unstable_tasks": []
+    },
+    "v1": {
+      "n_tasks": 40,
+      "pass_all_k": 0.725,
+      "pass_at_k": 0.725,
+      "per_round_passed": [
+        29,
+        29,
+        29
+      ],
+      "unstable_tasks": []
+    }
+  }
+}

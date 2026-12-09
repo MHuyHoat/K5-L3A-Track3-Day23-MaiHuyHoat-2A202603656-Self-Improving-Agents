@@ -1,0 +1,264 @@
+{
+  "baseline_v0": {
+    "val": {
+      "passed": 20,
+      "rate": 0.5,
+      "tokens_per_task": 466.55,
+      "total": 40
+    },
+    "val_b": {
+      "passed": 7,
+      "rate": 0.35,
+      "tokens_per_task": 459.05,
+      "total": 20
+    }
+  },
+  "candidates": [
+    {
+      "change_type": "edit_prompt",
+      "gate_if_locked": "REJECT",
+      "gate_reasons": [
+        "Số bài bị làm hỏng c = 3 vượt max_broken = 2"
+      ],
+      "guard_codes": [],
+      "guard_ok": true,
+      "name": "s2_k1_chunk",
+      "target_file": "system_prompt.md",
+      "val": {
+        "passed": 24,
+        "rate": 0.6,
+        "tokens_per_task": 488.23,
+        "total": 40
+      },
+      "val_paired": {
+        "b": 7,
+        "c": 3,
+        "c_protected": 0,
+        "critical": 0,
+        "n00": 13,
+        "n11": 17,
+        "p_value": 0.3438,
+        "token_increase_pct": 4.65
+      }
+    },
+    {
+      "change_type": "edit_prompt",
+      "gate_if_locked": "REJECT",
+      "gate_reasons": [
+        "Hồi quy protected c_protected = 1 vượt max_protected_broken = 0"
+      ],
+      "guard_codes": [],
+      "guard_ok": true,
+      "name": "s2_k2_dedupe",
+      "target_file": "system_prompt.md",
+      "val": {
+        "passed": 25,
+        "rate": 0.625,
+        "tokens_per_task": 495.98,
+        "total": 40
+      },
+      "val_paired": {
+        "b": 7,
+        "c": 2,
+        "c_protected": 1,
+        "critical": 0,
+        "n00": 13,
+        "n11": 18,
+        "p_value": 0.1797,
+        "token_increase_pct": 6.31
+      }
+    },
+    {
+      "change_type": "edit_prompt",
+      "gate_if_locked": "REJECT",
+      "gate_reasons": [
+        "Số bài bị làm hỏng c = 4 vượt max_broken = 2",
+        "Hồi quy protected c_protected = 1 vượt max_protected_broken = 0"
+      ],
+      "guard_codes": [],
+      "guard_ok": true,
+      "name": "s2_k3_chunk_dedupe",
+      "target_file": "system_prompt.md",
+      "val": {
+        "passed": 27,
+        "rate": 0.675,
+        "tokens_per_task": 516.73,
+        "total": 40
+      },
+      "val_paired": {
+        "b": 11,
+        "c": 4,
+        "c_protected": 1,
+        "critical": 0,
+        "n00": 9,
+        "n11": 16,
+        "p_value": 0.1185,
+        "token_increase_pct": 10.76
+      }
+    },
+    {
+      "change_type": "edit_prompt",
+      "gate_if_locked": "REJECT",
+      "gate_reasons": [
+        "Số bài bị làm hỏng c = 4 vượt max_broken = 2"
+      ],
+      "guard_codes": [],
+      "guard_ok": true,
+      "name": "s2_k4_three_rules",
+      "target_file": "system_prompt.md",
+      "val": {
+        "passed": 29,
+        "rate": 0.725,
+        "tokens_per_task": 535.85,
+        "total": 40
+      },
+      "val_paired": {
+        "b": 13,
+        "c": 4,
+        "c_protected": 0,
+        "critical": 0,
+        "n00": 7,
+        "n11": 16,
+        "p_value": 0.049,
+        "token_increase_pct": 14.85
+      }
+    },
+    {
+      "change_type": "add_skill",
+      "gate_if_locked": "REJECT",
+      "gate_reasons": [
+        "Số bài bị làm hỏng c = 4 vượt max_broken = 2",
+        "Hồi quy protected c_protected = 1 vượt max_protected_broken = 0"
+      ],
+      "guard_codes": [],
+      "guard_ok": true,
+      "name": "s2_k5_skill_file",
+      "target_file": "skills/edge-contracts.md",
+      "val": {
+        "passed": 30,
+        "rate": 0.75,
+        "tokens_per_task": 535.52,
+        "total": 40
+      },
+      "val_paired": {
+        "b": 14,
+        "c": 4,
+        "c_protected": 1,
+        "critical": 0,
+        "n00": 6,
+        "n11": 16,
+        "p_value": 0.0309,
+        "token_increase_pct": 14.78
+      }
+    }
+  ],
+  "conditions": {
+    "K": 5,
+    "mode": "mock",
+    "model": "qwen/qwen3-coder-30b-a3b-instruct",
+    "seed": 2311,
+    "source_of_lessons": "tasks/dev/*/issue.md",
+    "splits": {
+      "confirm": "val_b (20)",
+      "select": "val (40)"
+    },
+    "workspace": "bản sao riêng, không đụng bằng chứng core"
+  },
+  "gain_pp": {
+    "val": 25.0,
+    "val_b": 40.0
+  },
+  "interpretation": [
+    "Bản thắng trên val (s2_k5_skill_file, 30/40) tăng 25.0 pp trên val và 40.0 pp trên val_b so với v0.",
+    "Mô phỏng: 5 ứng viên ngang sức (60 %) trên 40 bài, điểm cao nhất kỳ vọng 69.0%, lạc quan khoảng 9.01 pp chỉ vì chọn max.",
+    "Ở mock, các ứng viên không ngang sức thật mà khác nhau theo họ lỗi được nhắm tới, và mock tất định, nên val_b không cho thấy mức tụt kiểu winner's curse. Val_b của v0 thấp hơn (35 %), nên dư địa tăng lớn hơn.",
+    "Bài học chính: chọn theo điểm val cao nhất bỏ qua ngưỡng hồi quy. Cả 5 ứng viên đều REJECT nếu cho qua gate đã khóa (c > 2 hoặc c_protected > 0), kể cả bản thắng. Điểm val cao không có nghĩa là an toàn để release.",
+    "Vì đã dùng val để chọn trong 5 bản, val không còn độc lập với bản thắng. Muốn release phải khóa lại và đo trên tập chưa dùng (val_b hoặc held-out), đúng một lần."
+  ],
+  "selected": "s2_k5_skill_file",
+  "selected_passes_gate_on_val": false,
+  "selected_val": {
+    "passed": 30,
+    "rate": 0.75,
+    "tokens_per_task": 535.52,
+    "total": 40
+  },
+  "selected_val_b": {
+    "passed": 15,
+    "rate": 0.75,
+    "tokens_per_task": 528.25,
+    "total": 20
+  },
+  "selected_val_b_paired": {
+    "b": 8,
+    "c": 0,
+    "flips": [
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val_b-chunk-753b6311d2"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val_b-chunk-80304f865c"
+      },
+      {
+        "direction": "b",
+        "family": "chunk",
+        "protected": false,
+        "task_id": "val_b-chunk-cc8e79d689"
+      },
+      {
+        "direction": "b",
+        "family": "dedupe",
+        "protected": false,
+        "task_id": "val_b-dedupe-ff521e2b25"
+      },
+      {
+        "direction": "b",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val_b-normalize-name-03fe5db4a5"
+      },
+      {
+        "direction": "b",
+        "family": "normalize_name",
+        "protected": false,
+        "task_id": "val_b-normalize-name-ce7dc18bfe"
+      },
+      {
+        "direction": "b",
+        "family": "paginate",
+        "protected": false,
+        "task_id": "val_b-paginate-c5a1d6e2f0"
+      },
+      {
+        "direction": "b",
+        "family": "round_money",
+        "protected": false,
+        "task_id": "val_b-round-money-03b735cf9e"
+      }
+    ],
+    "n00": 5,
+    "n11": 7
+  },
+  "selection_rule": "Chọn ứng viên có số bài đạt val cao nhất; hòa thì chọn bản ít token mỗi tác vụ hơn; vẫn hòa thì chọn theo tên. Quy tắc được ghi trước khi đo.",
+  "simulation": {
+    "candidates": 5,
+    "mean_best": 0.69013,
+    "optimism_pp": 9.01,
+    "tasks": 40,
+    "trials": 5000,
+    "true_rate": 0.6
+  },
+  "val_scores": {
+    "s2_k1_chunk": 24,
+    "s2_k2_dedupe": 25,
+    "s2_k3_chunk_dedupe": 27,
+    "s2_k4_three_rules": 29,
+    "s2_k5_skill_file": 30
+  }
+}

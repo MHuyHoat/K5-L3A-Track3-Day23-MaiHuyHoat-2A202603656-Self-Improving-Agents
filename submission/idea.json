@@ -1,0 +1,8 @@
+{
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Prompt v0 có luật riêng cho các họ paginate, parse_ts, round_money, normalize_name, merge_config, nhưng không có luật cho chunk, dedupe và moving_average. Đó cũng là ba họ tạo ra 9/11 bài trượt trên dev, mọi bài đều qua test visible nhưng trượt ca biên của evaluator (edge_empty, edge_order, edge_window). Agent sửa lỗi được báo nhưng bỏ sót các yêu cầu biên có sẵn trong issue. Thêm một câu hợp đồng ngắn cho mỗi họ sẽ giúp agent giữ các yêu cầu đó.",
+  "lesson": "Chunk: reject empty input or nonpositive size, and keep the final partial batch. Dedupe: keep first occurrences in encounter order, accept list items, drop the sentinel, then reverse if asked. Moving average: reject a nonpositive window or one longer than the input.",
+  "evidence_task_ids": ["dev-chunk-50ce085b3a", "dev-chunk-5a0b7d48d0", "dev-chunk-f227677edf"],
+  "predicted_delta_pp": 20,
+  "predicted_token_change_pct": 15
+}
